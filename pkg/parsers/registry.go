@@ -3,6 +3,7 @@ package parsers
 import (
 	"io"
 	"path/filepath"
+	"sort"
 	"strings"
 	"sync"
 )
@@ -149,6 +150,7 @@ func (r *ParserRegistry) GetSupportedExtensions() []string {
 	for ext := range r.parsers {
 		extensions = append(extensions, ext)
 	}
+	sort.Strings(extensions)
 
 	return extensions
 }
